@@ -35,7 +35,7 @@ function Account() {
         <ButtonLink href="/pedidos" variant="secondary">Mis pedidos</ButtonLink>
         {user!.farm_slug ? <ButtonLink href="/panel" variant="secondary">Mi chacra</ButtonLink>
           : <ButtonLink href="/vender" variant="secondary">Quiero vender lo que siembro</ButtonLink>}
-        {user!.role === "admin" && <ButtonLink href="/admin" variant="secondary">Moderación</ButtonLink>}
+        {user!.role === "admin" && <ButtonLink href="/admin" variant="secondary">Administración</ButtonLink>}
         <Button variant="danger" onClick={async () => { await logout(); router.replace("/"); }}>Cerrar sesión</Button>
       </div>
     </div>
