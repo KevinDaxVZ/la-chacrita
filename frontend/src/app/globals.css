@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Tokens de marca: docs/areas/diseno.md */
+:root {
+  --fondo: #f2f5ef; /* verde muy claro, no crema */
+  --superficie: #ffffff;
+  --tierra: #2b2118; /* texto: color de tierra de chacra */
+  --apagado: #6b6258;
+  --linea: #dfe5da;
+  --chacra: #1f6b3a; /* verde principal */
+  --chacra-oscuro: #154d29;
+  --brote: #d8ecc4;
+  --maiz: #f2b705; /* estrellas */
+  --aji: #c8442b; /* alertas y cancelaciones */
+  --cartulina: #f5e625; /* etiqueta de precio de mercado */
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-tierra: var(--tierra);
+  --color-apagado: var(--apagado);
+  --color-linea: var(--linea);
+  --color-chacra: var(--chacra);
+  --color-chacra-oscuro: var(--chacra-oscuro);
+  --color-brote: var(--brote);
+  --color-maiz: var(--maiz);
+  --color-aji: var(--aji);
+  --color-cartulina: var(--cartulina);
+  --font-sans: var(--font-atkinson);
+  --font-marker: var(--font-marker);
+}
+
+html {
+  font-size: 17px; /* base grande: público con poca experiencia digital */
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tierra);
+}
+
+:focus-visible {
+  outline: 3px solid var(--chacra);
+  outline-offset: 2px;
+}
+
+/* Etiqueta de precio: cartulina recortada a mano, como en el mercado */
+.cartulina {
+  background: var(--cartulina);
+  clip-path: polygon(2% 6%, 98% 0, 100% 92%, 4% 100%);
+  transform: rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
