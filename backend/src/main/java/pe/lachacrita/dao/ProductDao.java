@@ -1,3 +1,4 @@
+// DAO: acceso a la tabla products con Spring Data JPA.
 package pe.lachacrita.dao;
 
 import java.math.BigDecimal;

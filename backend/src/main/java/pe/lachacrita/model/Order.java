@@ -1,3 +1,4 @@
+// Modelo (M de MVC): entidad JPA del pedido, tabla orders.
 package pe.lachacrita.model;
 
 import jakarta.persistence.CascadeType;

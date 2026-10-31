@@ -1,3 +1,4 @@
+// Controlador (C de MVC): recibe las peticiones de pedidos y delega al servicio.
 package pe.lachacrita.controller;
 
 import jakarta.validation.Valid;

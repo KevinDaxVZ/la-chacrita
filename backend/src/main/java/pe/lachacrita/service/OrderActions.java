@@ -1,3 +1,4 @@
+// Estados del pedido en una tabla inmutable de Guava (SOLID: abierto/cerrado).
 package pe.lachacrita.service;
 
 import static pe.lachacrita.model.OrderStatus.CANCELLED;

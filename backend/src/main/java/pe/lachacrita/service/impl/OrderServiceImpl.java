@@ -1,3 +1,4 @@
+// Servicio: reglas del negocio de los pedidos (crear, confirmar, entregar, cancelar).
 package pe.lachacrita.service.impl;
 
 import java.math.BigDecimal;

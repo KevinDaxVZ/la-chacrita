@@ -1,3 +1,4 @@
+// Búsqueda sin tildes ni mayúsculas con Apache Commons Lang y Guava.
 package pe.lachacrita.support;
 
 import com.google.common.base.Joiner;

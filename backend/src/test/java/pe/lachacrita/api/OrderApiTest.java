@@ -1,3 +1,4 @@
+// Pruebas de integración de pedidos (JUnit 6 + MockMvc sobre H2).
 package pe.lachacrita.api;
 
 import static org.assertj.core.api.Assertions.assertThat;

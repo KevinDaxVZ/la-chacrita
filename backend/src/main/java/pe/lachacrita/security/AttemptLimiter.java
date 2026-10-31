@@ -1,3 +1,4 @@
+// Límite de intentos por minuto con Guava Cache (los contadores vencen solos).
 package pe.lachacrita.security;
 
 import com.google.common.cache.Cache;
