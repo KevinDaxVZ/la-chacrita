@@ -1,0 +1,1151 @@
+{
+ "categories": [
+  {
+   "slug": "frutas",
+   "name": "Frutas",
+   "icon": "apple"
+  },
+  {
+   "slug": "citricos",
+   "name": "Cítricos",
+   "icon": "citrus"
+  },
+  {
+   "slug": "verduras",
+   "name": "Verduras",
+   "icon": "carrot"
+  },
+  {
+   "slug": "tuberculos",
+   "name": "Tubérculos",
+   "icon": "potato"
+  },
+  {
+   "slug": "granos",
+   "name": "Granos y menestras",
+   "icon": "wheat"
+  },
+  {
+   "slug": "hierbas",
+   "name": "Hierbas",
+   "icon": "leaf"
+  },
+  {
+   "slug": "granja",
+   "name": "De la granja",
+   "icon": "egg"
+  }
+ ],
+ "base_products": [
+  {
+   "category": "frutas",
+   "slug": "palta",
+   "name": "Palta",
+   "synonyms": "aguacate",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "mango",
+   "name": "Mango",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "fresa",
+   "name": "Fresa",
+   "synonyms": "frutilla",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "platano",
+   "name": "Plátano",
+   "synonyms": "banano,banana,guineo",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "pina",
+   "name": "Piña",
+   "synonyms": "anana,ananas",
+   "unit": "unidad"
+  },
+  {
+   "category": "frutas",
+   "slug": "papaya",
+   "name": "Papaya",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "uva",
+   "name": "Uva",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "maracuya",
+   "name": "Maracuyá",
+   "synonyms": "fruta de la pasion,parchita",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "chirimoya",
+   "name": "Chirimoya",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "pacay",
+   "name": "Pacay",
+   "synonyms": "guaba,inga",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "granadilla",
+   "name": "Granadilla",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "sandia",
+   "name": "Sandía",
+   "synonyms": "patilla",
+   "unit": "unidad"
+  },
+  {
+   "category": "frutas",
+   "slug": "lucuma",
+   "name": "Lúcuma",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "frutas",
+   "slug": "manzana",
+   "name": "Manzana",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "citricos",
+   "slug": "naranja",
+   "name": "Naranja",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "citricos",
+   "slug": "mandarina",
+   "name": "Mandarina",
+   "synonyms": "tangerina,clementina",
+   "unit": "kg"
+  },
+  {
+   "category": "citricos",
+   "slug": "limon",
+   "name": "Limón",
+   "synonyms": "lima acida",
+   "unit": "kg"
+  },
+  {
+   "category": "citricos",
+   "slug": "toronja",
+   "name": "Toronja",
+   "synonyms": "pomelo",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "tomate",
+   "name": "Tomate",
+   "synonyms": "jitomate",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "cebolla",
+   "name": "Cebolla",
+   "synonyms": "cebolla roja",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "zanahoria",
+   "name": "Zanahoria",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "zapallo",
+   "name": "Zapallo",
+   "synonyms": "calabaza,auyama",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "choclo",
+   "name": "Choclo",
+   "synonyms": "maiz,elote,mazorca",
+   "unit": "unidad"
+  },
+  {
+   "category": "verduras",
+   "slug": "aji",
+   "name": "Ají",
+   "synonyms": "aji amarillo,chile",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "rocoto",
+   "name": "Rocoto",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "lechuga",
+   "name": "Lechuga",
+   "synonyms": "",
+   "unit": "unidad"
+  },
+  {
+   "category": "verduras",
+   "slug": "brocoli",
+   "name": "Brócoli",
+   "synonyms": "",
+   "unit": "unidad"
+  },
+  {
+   "category": "verduras",
+   "slug": "pimiento",
+   "name": "Pimiento",
+   "synonyms": "morron",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "pepino",
+   "name": "Pepino",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "vainita",
+   "name": "Vainita",
+   "synonyms": "judia verde,ejote,habichuela",
+   "unit": "kg"
+  },
+  {
+   "category": "verduras",
+   "slug": "alcachofa",
+   "name": "Alcachofa",
+   "synonyms": "",
+   "unit": "unidad"
+  },
+  {
+   "category": "verduras",
+   "slug": "beterraga",
+   "name": "Beterraga",
+   "synonyms": "remolacha,betabel",
+   "unit": "kg"
+  },
+  {
+   "category": "tuberculos",
+   "slug": "papa",
+   "name": "Papa",
+   "synonyms": "patata",
+   "unit": "kg"
+  },
+  {
+   "category": "tuberculos",
+   "slug": "camote",
+   "name": "Camote",
+   "synonyms": "batata,boniato",
+   "unit": "kg"
+  },
+  {
+   "category": "tuberculos",
+   "slug": "yuca",
+   "name": "Yuca",
+   "synonyms": "mandioca",
+   "unit": "kg"
+  },
+  {
+   "category": "tuberculos",
+   "slug": "olluco",
+   "name": "Olluco",
+   "synonyms": "ulluco,melloco",
+   "unit": "kg"
+  },
+  {
+   "category": "tuberculos",
+   "slug": "oca",
+   "name": "Oca",
+   "synonyms": "",
+   "unit": "kg"
+  },
+  {
+   "category": "granos",
+   "slug": "frejol",
+   "name": "Frejol",
+   "synonyms": "frijol,poroto,judia",
+   "unit": "kg"
+  },
+  {
+   "category": "granos",
+   "slug": "maiz-morado",
+   "name": "Maíz morado",
+   "synonyms": "maiz,chicha morada",
+   "unit": "kg"
+  },
+  {
+   "category": "granos",
+   "slug": "quinua",
+   "name": "Quinua",
+   "synonyms": "quinoa",
+   "unit": "kg"
+  },
+  {
+   "category": "granos",
+   "slug": "habas",
+   "name": "Habas",
+   "synonyms": "haba",
+   "unit": "kg"
+  },
+  {
+   "category": "granos",
+   "slug": "arveja",
+   "name": "Arveja",
+   "synonyms": "guisante,chicharo,alverja",
+   "unit": "kg"
+  },
+  {
+   "category": "granos",
+   "slug": "cafe",
+   "name": "Café en grano",
+   "synonyms": "cafe",
+   "unit": "kg"
+  },
+  {
+   "category": "hierbas",
+   "slug": "culantro",
+   "name": "Culantro",
+   "synonyms": "cilantro",
+   "unit": "atado"
+  },
+  {
+   "category": "hierbas",
+   "slug": "hierbabuena",
+   "name": "Hierba buena",
+   "synonyms": "hierbabuena,menta",
+   "unit": "atado"
+  },
+  {
+   "category": "hierbas",
+   "slug": "perejil",
+   "name": "Perejil",
+   "synonyms": "",
+   "unit": "atado"
+  },
+  {
+   "category": "hierbas",
+   "slug": "cebolla-china",
+   "name": "Cebolla china",
+   "synonyms": "cebollita,cebollin",
+   "unit": "atado"
+  },
+  {
+   "category": "hierbas",
+   "slug": "albahaca",
+   "name": "Albahaca",
+   "synonyms": "",
+   "unit": "atado"
+  },
+  {
+   "category": "hierbas",
+   "slug": "huacatay",
+   "name": "Huacatay",
+   "synonyms": "",
+   "unit": "atado"
+  },
+  {
+   "category": "granja",
+   "slug": "huevos",
+   "name": "Huevos de corral",
+   "synonyms": "huevo,huevos",
+   "unit": "docena"
+  },
+  {
+   "category": "granja",
+   "slug": "miel",
+   "name": "Miel de abeja",
+   "synonyms": "miel",
+   "unit": "unidad"
+  },
+  {
+   "category": "granja",
+   "slug": "queso",
+   "name": "Queso fresco",
+   "synonyms": "queso",
+   "unit": "kg"
+  }
+ ],
+ "farms": [
+  {
+   "slug": "fundo-santa-rosa",
+   "name": "Fundo Santa Rosa",
+   "owner": "Rosa María Quispe Huamán",
+   "phone": "+51900000001",
+   "district": "Huando, Huaral",
+   "lat": -11.4705,
+   "lng": -77.1912,
+   "cover": "huerto-naranjas",
+   "verified": true,
+   "description": "Naranjas huando de tercera generación. Cosechamos el mismo día que nos pides.",
+   "pickup": true,
+   "delivery": true,
+   "fee": "5",
+   "radius": 15,
+   "meetup_place": "Feria de Huaral, puesto 12",
+   "meetup_day": "Sábados de 7 a 12",
+   "products": [
+    {
+     "base": "naranja",
+     "variety": "huando",
+     "price": "2.20",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 400
+    },
+    {
+     "base": "mandarina",
+     "variety": "satsuma",
+     "price": "3.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 250
+    },
+    {
+     "base": "limon",
+     "variety": "sutil",
+     "price": "4.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 80
+    },
+    {
+     "base": "naranja",
+     "variety": "jugo",
+     "price": "38",
+     "unit": "saco",
+     "unit_kg": "50",
+     "min_qty": "1",
+     "step": "1",
+     "stock": 20
+    }
+   ]
+  },
+  {
+   "slug": "chacra-don-teofilo",
+   "name": "Chacra Don Teófilo",
+   "owner": "Teófilo Ramos Cóndor",
+   "phone": "+51900000002",
+   "district": "Aucallama",
+   "lat": -11.5602,
+   "lng": -77.1745,
+   "cover": "hortalizas",
+   "verified": true,
+   "description": "Verduras frescas sin intermediarios. Riego con agua del canal, abonamos con compost.",
+   "pickup": true,
+   "delivery": false,
+   "fee": "0",
+   "radius": 10,
+   "meetup_place": "Mercado de Aucallama, entrada principal",
+   "meetup_day": "Martes y viernes temprano",
+   "products": [
+    {
+     "base": "tomate",
+     "variety": "italiano",
+     "price": "2.80",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 300
+    },
+    {
+     "base": "cebolla",
+     "variety": null,
+     "price": "2.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 500
+    },
+    {
+     "base": "zapallo",
+     "variety": "macre",
+     "price": "1.80",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 600
+    },
+    {
+     "base": "aji",
+     "variety": "amarillo",
+     "price": "6.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "0.5",
+     "step": "0.5",
+     "stock": 40
+    },
+    {
+     "base": "vainita",
+     "variety": null,
+     "price": "4.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 60
+    },
+    {
+     "base": "culantro",
+     "variety": null,
+     "price": "1.00",
+     "unit": "atado",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 100
+    }
+   ]
+  },
+  {
+   "slug": "las-paltas-de-yolanda",
+   "name": "Las Paltas de Yolanda",
+   "owner": "Yolanda Ccahuana Rojas",
+   "phone": "+51900000003",
+   "district": "Huaral",
+   "lat": -11.4851,
+   "lng": -77.2244,
+   "cover": "palto",
+   "verified": false,
+   "description": "Palta hass y fuerte de nuestro huerto familiar. Te ayudo a elegirlas según el día en que las vas a comer.",
+   "pickup": true,
+   "delivery": true,
+   "fee": "4",
+   "radius": 8,
+   "meetup_place": null,
+   "meetup_day": null,
+   "products": [
+    {
+     "base": "palta",
+     "variety": "hass",
+     "price": "7.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 150
+    },
+    {
+     "base": "palta",
+     "variety": "fuerte",
+     "price": "6.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 120
+    },
+    {
+     "base": "pacay",
+     "variety": null,
+     "price": "3.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 50
+    }
+   ]
+  },
+  {
+   "slug": "fresas-la-esperanza",
+   "name": "Fresas La Esperanza",
+   "owner": "Marcelino Torres Vega",
+   "phone": "+51900000004",
+   "district": "Chancay",
+   "lat": -11.5711,
+   "lng": -77.2595,
+   "cover": "fresas-campo",
+   "verified": true,
+   "description": "Fresas recién cortadas cada mañana. También tenemos hierbas aromáticas.",
+   "pickup": true,
+   "delivery": true,
+   "fee": "6",
+   "radius": 20,
+   "meetup_place": "Plaza de Armas de Chancay",
+   "meetup_day": "Domingos de 8 a 11",
+   "products": [
+    {
+     "base": "fresa",
+     "variety": "san andreas",
+     "price": "9.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 90
+    },
+    {
+     "base": "hierbabuena",
+     "variety": null,
+     "price": "1.00",
+     "unit": "atado",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 60
+    },
+    {
+     "base": "albahaca",
+     "variety": null,
+     "price": "1.50",
+     "unit": "atado",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "slug": "granja-mama-luz",
+   "name": "Granja Mamá Luz",
+   "owner": "Luz Marina Espinoza",
+   "phone": "+51900000005",
+   "district": "Huaral",
+   "lat": -11.5048,
+   "lng": -77.1931,
+   "cover": "gallinas",
+   "verified": false,
+   "description": "Huevos de gallinas criadas al aire libre y miel de nuestras colmenas.",
+   "pickup": true,
+   "delivery": true,
+   "fee": "3",
+   "radius": 6,
+   "meetup_place": null,
+   "meetup_day": null,
+   "products": [
+    {
+     "base": "huevos",
+     "variety": "de corral",
+     "price": "12.00",
+     "unit": "docena",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 60
+    },
+    {
+     "base": "miel",
+     "variety": "de flor de naranjo (1 kg)",
+     "price": "28.00",
+     "unit": "unidad",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 25
+    },
+    {
+     "base": "queso",
+     "variety": "fresco de vaca",
+     "price": "18.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "0.5",
+     "step": "0.5",
+     "stock": 15
+    }
+   ]
+  },
+  {
+   "slug": "chacra-el-algarrobo",
+   "name": "Chacra El Algarrobo",
+   "owner": "Julián Mendoza Paucar",
+   "phone": "+51900000006",
+   "district": "Sayán",
+   "lat": -11.134,
+   "lng": -77.1917,
+   "cover": "maizal",
+   "verified": false,
+   "description": "Choclo, camote y frejol de la parte alta del valle. Vendemos por saco o por kilo.",
+   "pickup": true,
+   "delivery": false,
+   "fee": "0",
+   "radius": 10,
+   "meetup_place": "Feria de Huaral, puesto 30",
+   "meetup_day": "Sábados de 7 a 12",
+   "products": [
+    {
+     "base": "choclo",
+     "variety": "tierno",
+     "price": "6.00",
+     "unit": "docena",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 50
+    },
+    {
+     "base": "camote",
+     "variety": "amarillo",
+     "price": "1.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 400
+    },
+    {
+     "base": "camote",
+     "variety": "morado",
+     "price": "60",
+     "unit": "saco",
+     "unit_kg": "50",
+     "min_qty": "1",
+     "step": "1",
+     "stock": 10
+    },
+    {
+     "base": "frejol",
+     "variety": "canario",
+     "price": "9.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 100
+    }
+   ]
+  },
+  {
+   "slug": "huerto-san-isidro",
+   "name": "Huerto San Isidro",
+   "owner": "Carmen Rosa Alvarado",
+   "phone": "+51900000007",
+   "district": "Huaral",
+   "lat": -11.499,
+   "lng": -77.2187,
+   "cover": "cosecha",
+   "verified": true,
+   "description": "Huerto orgánico pequeño: lechugas, brócoli y zanahorias. Cosecha a pedido.",
+   "pickup": true,
+   "delivery": true,
+   "fee": "3",
+   "radius": 5,
+   "meetup_place": null,
+   "meetup_day": null,
+   "products": [
+    {
+     "base": "lechuga",
+     "variety": "americana",
+     "price": "2.00",
+     "unit": "unidad",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 80
+    },
+    {
+     "base": "brocoli",
+     "variety": null,
+     "price": "3.00",
+     "unit": "unidad",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 40
+    },
+    {
+     "base": "zanahoria",
+     "variety": null,
+     "price": "2.20",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 100
+    },
+    {
+     "base": "beterraga",
+     "variety": null,
+     "price": "2.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 60
+    },
+    {
+     "base": "perejil",
+     "variety": null,
+     "price": "1.00",
+     "unit": "atado",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 50
+    }
+   ]
+  },
+  {
+   "slug": "mandarinas-don-pepe",
+   "name": "Mandarinas Don Pepe",
+   "owner": "José Luis Huamán Flores",
+   "phone": "+51900000008",
+   "district": "Huaral",
+   "lat": -11.4629,
+   "lng": -77.2309,
+   "cover": "huerto-citricos",
+   "verified": true,
+   "description": "Mandarinas W. Murcott y tangelo. Por kilo, por ciento o por jaba.",
+   "pickup": true,
+   "delivery": true,
+   "fee": "5",
+   "radius": 12,
+   "meetup_place": "Feria de Huaral, puesto 7",
+   "meetup_day": "Sábados de 7 a 12",
+   "products": [
+    {
+     "base": "mandarina",
+     "variety": "w. murcott",
+     "price": "3.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 600
+    },
+    {
+     "base": "mandarina",
+     "variety": "w. murcott",
+     "price": "25.00",
+     "unit": "ciento",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 30
+    },
+    {
+     "base": "mandarina",
+     "variety": "w. murcott",
+     "price": "45.00",
+     "unit": "jaba",
+     "unit_kg": "20",
+     "min_qty": "1",
+     "step": "1",
+     "stock": 25
+    },
+    {
+     "base": "toronja",
+     "variety": null,
+     "price": "2.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 80
+    }
+   ]
+  },
+  {
+   "slug": "frutales-pampa-libre",
+   "name": "Frutales Pampa Libre",
+   "owner": "Edgar Villanueva Soto",
+   "phone": "+51900000009",
+   "district": "Aucallama",
+   "lat": -11.5413,
+   "lng": -77.158,
+   "cover": "valle",
+   "verified": false,
+   "description": "Mango, maracuyá y papaya. La chacra queda a 10 minutos de la Panamericana.",
+   "pickup": true,
+   "delivery": false,
+   "fee": "0",
+   "radius": 10,
+   "meetup_place": null,
+   "meetup_day": null,
+   "products": [
+    {
+     "base": "mango",
+     "variety": "kent",
+     "price": "4.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 200
+    },
+    {
+     "base": "maracuya",
+     "variety": null,
+     "price": "3.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 150
+    },
+    {
+     "base": "papaya",
+     "variety": null,
+     "price": "2.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 100
+    }
+   ]
+  },
+  {
+   "slug": "chacra-nueva-esperanza",
+   "name": "Chacra Nueva Esperanza",
+   "owner": "Nélida Flores Cárdenas",
+   "phone": "+51900000010",
+   "district": "Huacho",
+   "lat": -11.1067,
+   "lng": -77.605,
+   "cover": "terrazas",
+   "verified": false,
+   "description": "Recién llegamos a La Chacrita. Tenemos papa y yuca de nuestra campaña.",
+   "pickup": true,
+   "delivery": false,
+   "fee": "0",
+   "radius": 10,
+   "meetup_place": null,
+   "meetup_day": null,
+   "products": [
+    {
+     "base": "papa",
+     "variety": "canchán",
+     "price": "1.80",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 300
+    },
+    {
+     "base": "yuca",
+     "variety": null,
+     "price": "2.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 200
+    }
+   ]
+  },
+  {
+   "slug": "papas-nativas-huayllay",
+   "name": "Papas Nativas Huayllay",
+   "owner": "Faustino Ccori Yupanqui",
+   "phone": "+51900000011",
+   "district": "Huancayo, Junín",
+   "lat": -12.0651,
+   "lng": -75.2049,
+   "cover": "andes",
+   "verified": true,
+   "description": "Papas nativas de altura, olluco y quinua. Enviamos a Lima por agencia una vez por semana.",
+   "pickup": true,
+   "delivery": false,
+   "fee": "0",
+   "radius": 10,
+   "meetup_place": "Agencia de buses en Lima (La Victoria)",
+   "meetup_day": "Jueves por la mañana",
+   "products": [
+    {
+     "base": "papa",
+     "variety": "nativa huayro",
+     "price": "3.50",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "5",
+     "step": "1",
+     "stock": 500
+    },
+    {
+     "base": "papa",
+     "variety": "amarilla",
+     "price": "95",
+     "unit": "saco",
+     "unit_kg": "50",
+     "min_qty": "1",
+     "step": "1",
+     "stock": 30
+    },
+    {
+     "base": "olluco",
+     "variety": null,
+     "price": "3.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 120
+    },
+    {
+     "base": "quinua",
+     "variety": "blanca",
+     "price": "12.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 200
+    },
+    {
+     "base": "habas",
+     "variety": "secas",
+     "price": "8.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 80
+    }
+   ]
+  },
+  {
+   "slug": "cafe-y-frutas-chanchamayo",
+   "name": "Café y Frutas Chanchamayo",
+   "owner": "Elena Pariona Huanca",
+   "phone": "+51900000012",
+   "district": "Chanchamayo, Junín",
+   "lat": -11.0563,
+   "lng": -75.3297,
+   "cover": "cafetal",
+   "verified": true,
+   "description": "Café de altura tostado por nosotros, piña golden y plátano de seda.",
+   "pickup": true,
+   "delivery": false,
+   "fee": "0",
+   "radius": 10,
+   "meetup_place": "Agencia de buses en Lima (La Victoria)",
+   "meetup_day": "Martes por la mañana",
+   "products": [
+    {
+     "base": "cafe",
+     "variety": "tostado",
+     "price": "45.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "0.5",
+     "stock": 60
+    },
+    {
+     "base": "pina",
+     "variety": "golden",
+     "price": "4.00",
+     "unit": "unidad",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 200
+    },
+    {
+     "base": "platano",
+     "variety": "de seda",
+     "price": "2.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "2",
+     "step": "1",
+     "stock": 300
+    },
+    {
+     "base": "granadilla",
+     "variety": null,
+     "price": "5.00",
+     "unit": "kg",
+     "unit_kg": null,
+     "min_qty": "1",
+     "step": "1",
+     "stock": 80
+    }
+   ]
+  }
+ ],
+ "buyers": [
+  {
+   "phone": "+51911111101",
+   "name": "Lucía Paredes Gómez"
+  },
+  {
+   "phone": "+51911111102",
+   "name": "Andrés Salazar Ruiz"
+  },
+  {
+   "phone": "+51911111103",
+   "name": "Milagros Chávez León"
+  },
+  {
+   "phone": "+51911111104",
+   "name": "Renato Castillo Díaz"
+  }
+ ],
+ "review_comments": [
+  {
+   "stars": 5,
+   "comment": "Todo fresquito y llegó a la hora. Volveré a pedir."
+  },
+  {
+   "stars": 5,
+   "comment": "Muy amable, me regaló unas mandarinas de yapa."
+  },
+  {
+   "stars": 4,
+   "comment": "Buen producto, el recojo fue rápido."
+  },
+  {
+   "stars": 5,
+   "comment": "Precio justo y la fruta riquísima."
+  },
+  {
+   "stars": 4,
+   "comment": "Bien, aunque tuve que esperar un poco en la feria."
+  },
+  {
+   "stars": 3,
+   "comment": "El producto bien, pero cambiaron la hora de entrega."
+  }
+ ]
+}
