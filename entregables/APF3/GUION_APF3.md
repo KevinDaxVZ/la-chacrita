@@ -1,4 +1,4 @@
-# Guion APF3 — La Chacrita (Kevin Zanabria)
+# Guion APF3: La Chacrita (Kevin Dax Victorio Zanabria)
 
 > Lo que aprendí de la grabación: el profesor **corta por tiempo** (unos 15 min por grupo), quiere ver **la demo de TODAS las funciones**
 > ("empiecen por la demo, para que no les falte tiempo") y **pide demostrar en vivo lo que dice la diapositiva**
@@ -73,7 +73,7 @@ Mostrar en VS Code (abrir de antemano):
 - `security/AttemptLimiter.java` → **Guava Cache** que vence sola al minuto: límite de intentos.
 - `support/SearchText.java` → **Commons Lang** `stripAccents`.
 - `resources/logback-spring.xml` → **Logback**: consola, archivo rotativo (10 MB, 30 días) y **auditoria.log** aparte.
-- Terminal: `./mvnw test` → **38 pruebas en verde** (JUnit 5, Mockito, MockMvc con H2).
+- Terminal: `./mvnw test` → **38 pruebas en verde** (JUnit 6, Mockito, MockMvc con H2).
 - GitHub: commits por avance y carpeta `entregables/` con APF2 y APF3.
 
 ## 5. Cierre (20 s) — PPT 5

@@ -20,7 +20,7 @@ Navegador ──► Frontend Next.js (Vista) ──/api──► Backend Spring 
 | **MVC** | `controller/` recibe y delega, `service/` decide, `model/` + `dao/` persisten; la vista es `frontend/` |
 | **DAO** | `dao/*Dao.java` (JpaRepository + JPQL, p. ej. `ProductDao.takeStock`) |
 | **SOLID** | controladores dependen de interfaces (`OrderService`), `SmsSender`/`MediaStorage` intercambiables, `OrderActions` abierto/cerrado |
-| **TDD** | 38 pruebas: JUnit 5 + Mockito + MockMvc (H2), `./mvnw test` |
+| **TDD** | 38 pruebas: JUnit 6 + Mockito + MockMvc (H2), `./mvnw test` |
 | **Google Guava** | `AttemptLimiter` (caché con expiración), `DevOutboxSmsSender` (EvictingQueue), `OrderActions` (ImmutableMap), `TokenService` (Hashing) |
 | **Apache POI** | `ReportServiceImpl`: reportes Excel (ventas por agricultor, productos más pedidos, calificación, estados) |
 | **Apache Commons** | Lang3 (`StringUtils.stripAccents`, búsqueda sin tildes) y CSV (exportación de pedidos) |
