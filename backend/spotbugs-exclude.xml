@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SpotBugs + FindSecBugs: se omite estilo y se documentan los falsos positivos revisados uno por uno
-     (detalle en entregables/FINAL/reporte_seguridad.md). Primera corrida: 25 alertas, 0 vulnerabilidades reales. -->
+     (detalle en la sección 5 del documento final). Primera corrida: 25 alertas, 0 vulnerabilidades reales. -->
 <FindBugsFilter>
     <Match>
         <Bug category="STYLE,I18N,EXPERIMENTAL"/>

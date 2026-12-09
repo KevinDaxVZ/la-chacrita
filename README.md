@@ -25,7 +25,7 @@ Navegador ──► Frontend Next.js (Vista) ──/api──► Backend Spring 
 | **Apache POI** | `ReportServiceImpl`: reportes Excel (ventas por agricultor, productos más pedidos, calificación, estados) |
 | **Apache Commons** | Lang3 (`StringUtils.stripAccents`, búsqueda sin tildes) y CSV (exportación de pedidos) |
 | **Logback** | `logback-spring.xml`: consola, archivo rotativo, JSON estructurado, `errores.log` y `auditoria.log` |
-| **Git / GitHub** | historial por avance; entregables en `entregables/` |
+| **Git / GitHub** | historial de commits por avance |
 
 ## Cómo correrlo
 
@@ -61,9 +61,3 @@ cd backend && ./mvnw test                      # pruebas
 | Salud y mantenimiento | `scripts/healthcheck.sh` (cada 5 min) · `scripts/mantenimiento-semanal.sh` (VACUUM, logs) |
 | Cron | `scripts/instalar-cron.sh` · jobs en la app: `OrderExpiryJob` (cada hora) y `MaintenanceJob` (03:30) |
 | Integración continua | `.github/workflows/ci.yml` (pruebas + SpotBugs en cada push) |
-
-## Entregables
-
-- `entregables/APF2/`: documento, PPT y prototipo inicial en Java puro (semana 8).
-- `entregables/APF3/`: arquitectura, recursos Java, control de versiones e implementación (semana 12).
-- `entregables/FINAL/`: pruebas, seguridad, despliegue, monitoreo y mantenimiento (semana 18).
