@@ -30,15 +30,15 @@ En VS Code dejar abiertos: `SecurityApiTest.java`, `scripts/backup.sh`, `monitor
 |---|---|---|
 | 0:00 – 0:40 | Lámina 1 | “La Chacrita conecta agricultores con compradores (piloto con datos del valle de Huaral, pero sirve para cualquier zona), sin intermediarios y con pago contra entrega. Hoy muestro el sistema funcionando y cómo lo probé, desplegué, monitoreo y mantengo.” |
 | 0:40 – 4:00 | **Demo en vivo** | Comprador 911 111 101 busca “naranjas” → agrega naranja huando → pide con recojo. Agricultora 900 000 001 → panel → confirma: el stock baja de 400. Mostrar Grafana: “Pedidos pendientes” sube y luego baja. |
-| 4:00 – 5:00 | Láminas 2 y 3 | Números del proyecto y el mapa: Nginx → frontend y API (jar en systemd) → PostgreSQL; Prometheus mide, Grafana muestra, cron mantiene. |
-| 5:00 – 7:00 | Lámina 4 + terminal | Pirámide de pruebas. Correr en vivo `cd backend && ./mvnw test -Dtest=SecurityApiTest` (≈ 20 s). Abrir el reporte de JaCoCo. “Prueba aprobada no es lo mismo que cobertura.” |
-| 7:00 – 9:00 | Lámina 5 + VS Code | Abrir `SecurityApiTest.java`: el JWT alterado a ADMIN, la inyección SQL en el buscador. “Encontramos problemas reales y los corregimos”: Next.js vulnerable y métricas por el proxy. |
-| 9:00 – 10:00 | Lámina 6 + terminal | `systemctl --user status lachacrita` y `ls -lh backend/target/lachacrita.jar`. “`scripts/desplegar.sh` compila, prueba y despliega; si no levanta, vuelve solo a la versión anterior.” |
-| 10:00 – 12:00 | Láminas 7 y 8 + Grafana | Recorrer el panel: salud, negocio, rendimiento, JVM. Mostrar Prometheus `/alerts` (9 reglas). `tail -5 backend/logs/lachacrita.log` → niveles e id de petición. Contar el caso real del cron. |
-| 12:00 – 14:00 | Láminas 9 y 10 + terminal | `crontab -l` y `tail backend/logs/mantenimiento.log` (corridas automáticas cada 5 min). Correr en vivo `scripts/backup.sh` y `scripts/restore.sh --verificar` (1 s cada uno). |
-| 14:00 – 15:00 | Lámina 11 | Cierre y preguntas. |
+| 4:00 – 5:00 | Láminas 2, 3 y 4 | Números del proyecto; “Cómo funciona” se pasa rápido porque ya se vio en la demo; capas MVC (vista, controlador, servicio, DAO, modelo) con el ejemplo del pedido. |
+| 5:00 – 7:00 | Lámina 5 + terminal | Tres niveles de pruebas; la lámina dice dónde están (`backend/src/test/java/pe/lachacrita/`). Correr en vivo `cd backend && ./mvnw test -Dtest=SecurityApiTest` (≈ 20 s). Abrir el reporte de JaCoCo. “Prueba aprobada no es lo mismo que cobertura.” |
+| 7:00 – 9:00 | Lámina 6 + VS Code | Abrir `SecurityApiTest.java`: el JWT alterado a ADMIN, la inyección SQL en el buscador. “Encontramos problemas reales y los corregimos”: Next.js vulnerable y métricas por el proxy. |
+| 9:00 – 10:00 | Láminas 7 y 8 + terminal | Mapa de operación: Nginx → frontend y API (jar en systemd) → PostgreSQL; Prometheus mide, Grafana muestra, cron mantiene. `systemctl --user status lachacrita` y `ls -lh backend/target/lachacrita.jar`. “`scripts/desplegar.sh` compila, prueba y despliega; si no levanta, vuelve solo a la versión anterior.” |
+| 10:00 – 12:00 | Láminas 9 y 10 + Grafana | Recorrer el panel: salud, negocio, rendimiento, JVM. Mostrar Prometheus `/alerts` (9 reglas). `tail -5 backend/logs/lachacrita.log` → niveles e id de petición. Contar el caso real del cron. |
+| 12:00 – 14:00 | Láminas 11 y 12 + terminal | `crontab -l` y `tail backend/logs/mantenimiento.log` (corridas automáticas cada 5 min). Correr en vivo `scripts/backup.sh` y `scripts/restore.sh --verificar` (1 s cada uno). |
+| 14:00 – 15:00 | Lámina 13 | Cierre y preguntas. |
 
-**Si el tiempo se acaba:** saltar las láminas 2, 3 y 10 y quedarse con la demo, Grafana y el backup en vivo.
+**Si el tiempo se acaba:** saltar las láminas 3, 7 y 12 y quedarse con la demo, Grafana y el backup en vivo.
 
 ## Comandos de la demo (copiar y pegar)
 
