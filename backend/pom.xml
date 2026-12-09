@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Maven: dependencias del proyecto (Spring Boot, Guava, Apache POI, Apache Commons) -->
+<!-- Maven: dependencias, pruebas (JaCoCo), seguridad (SpotBugs + FindSecBugs) y empaquetado del .jar -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
@@ -16,11 +16,17 @@
 	<description>La Chacrita - API REST (Spring Boot)</description>
 	<properties>
 		<java.version>21</java.version>
+		<!-- Fecha real de compilación en /actuator/info -->
+		<project.build.outputTimestamp>${maven.build.timestamp}</project.build.outputTimestamp>
 		<!-- Recursos Java del curso (semana 10) -->
 		<guava.version>33.7.2-jre</guava.version>
 		<poi.version>5.4.1</poi.version>
 		<commons-csv.version>1.14.1</commons-csv.version>
 		<nimbus-jose-jwt.version>10.10</nimbus-jose-jwt.version>
+		<!-- Pruebas, seguridad y despliegue (semanas 13 a 15) -->
+		<jacoco.version>0.8.16</jacoco.version>
+		<spotbugs-plugin.version>4.10.5.0</spotbugs-plugin.version>
+		<findsecbugs.version>1.14.0</findsecbugs.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -46,6 +52,18 @@
 		<dependency>
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
+
+		<!-- ===== Monitoreo (semana 16) ===== -->
+		<!-- Actuator: /actuator/health (salud de BD, disco) y métricas de la JVM, HTTP y del pool de conexiones -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<!-- Micrometer → formato Prometheus en /actuator/prometheus (lo lee Prometheus y lo grafica Grafana) -->
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
 		</dependency>
 
 
@@ -119,10 +137,69 @@
 	</dependencies>
 
 	<build>
+		<!-- ./mvnw clean package  →  target/lachacrita.jar (ejecutable con java -jar) -->
+		<finalName>lachacrita</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<!-- Agrega versión y fecha de compilación a /actuator/info -->
+					<execution>
+						<goals><goal>build-info</goal></goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- Las pruebas escriben sus logs aparte para no mezclarse con los de la app -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<systemPropertyVariables>
+						<LOG_DIR>${project.build.directory}/test-logs</LOG_DIR>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+
+			<!-- JaCoCo: cobertura de las pruebas → target/site/jacoco/index.html -->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>${jacoco.version}</version>
+				<executions>
+					<execution>
+						<id>agente</id>
+						<goals><goal>prepare-agent</goal></goals>
+					</execution>
+					<execution>
+						<id>reporte</id>
+						<phase>test</phase>
+						<goals><goal>report</goal></goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- Análisis estático de seguridad (SAST): ./mvnw compile spotbugs:check
+			     FindSecBugs busca inyección SQL, XSS, criptografía débil, rutas inseguras, etc. -->
+			<plugin>
+				<groupId>com.github.spotbugs</groupId>
+				<artifactId>spotbugs-maven-plugin</artifactId>
+				<version>${spotbugs-plugin.version}</version>
+				<configuration>
+					<effort>Max</effort>
+					<threshold>Medium</threshold>
+					<xmlOutput>true</xmlOutput>
+					<htmlOutput>true</htmlOutput>
+					<excludeFilterFile>spotbugs-exclude.xml</excludeFilterFile>
+					<plugins>
+						<plugin>
+							<groupId>com.h3xstream.findsecbugs</groupId>
+							<artifactId>findsecbugs-plugin</artifactId>
+							<version>${findsecbugs.version}</version>
+						</plugin>
+					</plugins>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>

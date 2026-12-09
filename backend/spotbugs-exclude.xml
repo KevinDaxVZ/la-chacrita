@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SpotBugs + FindSecBugs: se omite estilo y se documentan los falsos positivos revisados uno por uno
+     (detalle en entregables/FINAL/reporte_seguridad.md). Primera corrida: 25 alertas, 0 vulnerabilidades reales. -->
+<FindBugsFilter>
+    <Match>
+        <Bug category="STYLE,I18N,EXPERIMENTAL"/>
+    </Match>
+    <!-- Entidades JPA y DTO exponen colecciones mutables a propósito (Hibernate las necesita) -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- Falso positivo (22): el User de los controladores lo arma CurrentUserResolver desde el JWT,
+         no se llena con datos del request; los cuerpos llegan en DTO (records) validados -->
+    <Match>
+        <Bug pattern="ENTITY_MASS_ASSIGNMENT"/>
+        <Package name="pe.lachacrita.controller"/>
+    </Match>
+    <!-- Riesgo aceptado: API sin sesión de servidor; la cookie es httpOnly + SameSite=Lax, y toda
+         acción que cambia datos es POST/PATCH con JSON (un formulario de otro sitio no puede enviarlo) -->
+    <Match>
+        <Bug pattern="SPRING_CSRF_PROTECTION_DISABLED"/>
+        <Class name="pe.lachacrita.config.SecurityConfig"/>
+    </Match>
+    <!-- Falso positivo: json() solo escribe mensajes fijos ("No autenticado", "No tienes permiso") -->
+    <Match>
+        <Bug pattern="XSS_SERVLET"/>
+        <Class name="pe.lachacrita.config.SecurityConfig"/>
+    </Match>
+    <!-- Falso positivo: Random con semilla fija solo para datos demo repetibles; los códigos SMS y
+         tokens usan SecureRandom (TokenService, LocalMediaStorage) -->
+    <Match>
+        <Bug pattern="PREDICTABLE_RANDOM"/>
+        <Class name="pe.lachacrita.seed.DemoSeeder"/>
+    </Match>
+</FindBugsFilter>

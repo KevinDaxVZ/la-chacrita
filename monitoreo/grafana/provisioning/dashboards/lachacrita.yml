@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: La Chacrita
+    folder: La Chacrita
+    type: file
+    options:
+      path: ${LACHACRITA_DASHBOARDS}

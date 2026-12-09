@@ -1,0 +1,30 @@
+# Servicio systemd para PRODUCCIÓN (servidor Linux): /etc/systemd/system/lachacrita.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now lachacrita
+#   journalctl -u lachacrita -f        (logs del servicio)
+[Unit]
+Description=La Chacrita API (Spring Boot)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lachacrita
+Group=lachacrita
+WorkingDirectory=/opt/lachacrita
+EnvironmentFile=/etc/lachacrita/lachacrita.env
+Environment=LOG_DIR=/var/log/lachacrita
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -XX:+ExitOnOutOfMemoryError \
+  -jar /opt/lachacrita/lachacrita.jar --spring.profiles.active=prod
+# Si se cae, systemd lo vuelve a levantar a los 5 s
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+# Endurecimiento: sin privilegios extra, sistema de archivos de solo lectura salvo sus carpetas
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/log/lachacrita /var/lib/lachacrita
+
+[Install]
+WantedBy=multi-user.target

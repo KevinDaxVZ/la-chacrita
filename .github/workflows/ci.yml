@@ -1,0 +1,33 @@
+# Integración continua: en cada push o pull request compila, prueba, mide cobertura y analiza seguridad
+name: CI backend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Pruebas + cobertura (JaCoCo) + .jar
+        run: ./mvnw -B verify
+      - name: Análisis estático de seguridad (SpotBugs + FindSecBugs)
+        run: ./mvnw -B -DskipTests spotbugs:check
+      - name: Guardar reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes
+          path: |
+            backend/target/site/jacoco/
+            backend/target/surefire-reports/

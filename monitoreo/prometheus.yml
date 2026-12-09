@@ -1,0 +1,15 @@
+# Prometheus: lee las métricas de la API cada 15 s y evalúa las reglas de alerta
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files:
+  - alertas.yml
+scrape_configs:
+  - job_name: lachacrita-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8080"]
+        labels: { entorno: "local" }
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

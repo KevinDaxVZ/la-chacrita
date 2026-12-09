@@ -1,0 +1,48 @@
+# Reglas de alerta (umbrales del plan de monitoreo). Se ven en http://localhost:9090/alerts
+groups:
+  - name: lachacrita
+    rules:
+      - alert: APICaida
+        expr: up{job="lachacrita-api"} == 0
+        for: 1m
+        labels: { severidad: critica }
+        annotations: { resumen: "La API no responde hace más de 1 minuto" }
+      - alert: ErroresDelServidor
+        expr: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / clamp_min(sum(rate(http_server_requests_seconds_count[5m])), 0.001) > 0.01
+        for: 5m
+        labels: { severidad: critica }
+        annotations: { resumen: "Más del 1 % de las peticiones terminan en error 5xx" }
+      - alert: LatenciaAlta
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri!~"/actuator.*"}[5m]))) > 0.3
+        for: 5m
+        labels: { severidad: advertencia }
+        annotations: { resumen: "El 5 % más lento de las peticiones tarda más de 300 ms" }
+      - alert: MemoriaJVMAlta
+        expr: sum(jvm_memory_used_bytes{area="heap"}) / sum(jvm_memory_max_bytes{area="heap"} > 0) > 0.85
+        for: 10m
+        labels: { severidad: advertencia }
+        annotations: { resumen: "La memoria heap de Java pasa el 85 %" }
+      - alert: CPUAlta
+        expr: process_cpu_usage{job="lachacrita-api"} > 0.8
+        for: 10m
+        labels: { severidad: advertencia }
+        annotations: { resumen: "La API usa más del 80 % de CPU por 10 minutos" }
+      - alert: PoolDeConexionesSaturado
+        expr: hikaricp_connections_pending > 0
+        for: 2m
+        labels: { severidad: critica }
+        annotations: { resumen: "Hay peticiones esperando conexión a PostgreSQL" }
+      - alert: DiscoCasiLleno
+        expr: disk_free_bytes / disk_total_bytes < 0.10
+        for: 5m
+        labels: { severidad: critica }
+        annotations: { resumen: "Queda menos del 10 % de disco" }
+      - alert: CronDeVencimientoDetenido
+        expr: chacrita_pedidos_vencidos_sin_procesar > 0
+        for: 70m
+        labels: { severidad: advertencia }
+        annotations: { resumen: "Hay pedidos vencidos que el cron no canceló (OrderExpiryJob)" }
+      - alert: PosibleFuerzaBruta
+        expr: chacrita_otp_bloqueados_ultima_hora > 5
+        labels: { severidad: advertencia }
+        annotations: { resumen: "Más de 5 códigos SMS bloqueados por intentos en la última hora" }

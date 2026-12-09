@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Logback: consola para desarrollo, archivo rotativo para operación y un archivo de auditoría aparte -->
+<!-- Logback: consola para desarrollo, archivo rotativo para operación, JSON estructurado para herramientas,
+     un archivo solo de errores y otro de auditoría. Niveles: ERROR > WARN > INFO > DEBUG -->
 <configuration>
     <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
     <property name="LOG_DIR" value="${LOG_DIR:-logs}"/>
 
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) %cyan(%logger{24}) - %msg%n</pattern>
+            <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) [%X{requestId:--}] %cyan(%logger{24}) - %msg%n</pattern>
         </encoder>
     </appender>
 
@@ -20,7 +21,38 @@
             <totalSizeCap>300MB</totalSizeCap>
         </rollingPolicy>
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:--}] [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Log estructurado (JSON, formato Logstash): una línea por evento, fácil de filtrar con jq o
+         cargar en Loki/ELK. Incluye nivel, logger, hilo, requestId y el error completo si lo hay -->
+    <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/lachacrita.json</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/lachacrita.%d{yyyy-MM-dd}.%i.json.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>14</maxHistory>
+            <totalSizeCap>200MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+            <format>logstash</format>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Solo errores: lo primero que se revisa en el mantenimiento correctivo -->
+    <appender name="ERRORS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <file>${LOG_DIR}/errores.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/errores.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>90</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:--}] %logger{36} - %msg%n</pattern>
         </encoder>
     </appender>
 
@@ -39,11 +71,16 @@
     <logger name="lachacrita.audit" level="INFO" additivity="false">
         <appender-ref ref="AUDIT"/>
         <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="JSON"/>
     </logger>
+    <!-- Una línea por petición HTTP (RequestLogFilter): método, ruta, código y milisegundos -->
+    <logger name="lachacrita.http" level="INFO"/>
     <logger name="pe.lachacrita" level="INFO"/>
 
     <root level="INFO">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>
+        <appender-ref ref="JSON"/>
+        <appender-ref ref="ERRORS"/>
     </root>
 </configuration>
